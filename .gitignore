@@ -1,11 +1,29 @@
-.DS_Store
-**/bin/
-**/obj/
+# Compilation, paquets et tests .NET
+[Bb]in/
+[Oo]bj/
+artifacts/
+*.nupkg
+*.snupkg
+[Tt]est[Rr]esults/
+*.trx
+*.coverage
+*.coveragexml
+coverage.cobertura.xml
+
+# Fichiers locaux des IDE et du système
 .vs/
+.idea/
 *.user
+*.suo
+.DS_Store
+Thumbs.db
+
+# Configuration locale
 .env
 .env.*
 !.env.example
+
+# Documents et exports hors du dépôt
 output/
 tmp/
 Sujet/
