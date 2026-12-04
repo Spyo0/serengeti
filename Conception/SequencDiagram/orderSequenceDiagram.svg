@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1210" width="100%" role="img" aria-labelledby="title description">
+  <title id="title">Passer un ordre — diagramme de séquence V2</title>
+  <desc id="description">Contrôler une demande, réserver les ressources, exécuter les ordres compatibles et informer l’émetteur.</desc>
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, sans-serif; fill: #172742; }
+      .background { fill: #f8fafc; }
+      .participant { fill: #fff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .participant.book { fill: #eef5ff; stroke: #8eafe0; }
+      .participant.core { fill: #ebf8f5; stroke: #86bcb1; }
+      .participant-name { font-size: 15px; font-weight: 700; }
+      .lifeline { fill: none; stroke: #a5b3c7; stroke-width: 1.2; stroke-dasharray: 5 5; }
+      .message { font-size: 14px; paint-order: stroke; stroke: #fff; stroke-width: 4; stroke-linejoin: round; }
+      .call, .return, .reject { fill: none; stroke-width: 1.6; }
+      .call { stroke: #28486c; }
+      .return { stroke: #53677e; stroke-dasharray: 6 4; }
+      .reject { stroke: #b53a48; stroke-dasharray: 6 4; }
+      .error-text { fill: #922d3b; font-weight: 600; stroke: #fff5f5; }
+      .frame { stroke-width: 1.3; }
+      .frame.stop { fill: #fff5f5; stroke: #e8b9bf; }
+      .frame.execution { fill: #f2fbf8; stroke: #9acbc1; }
+      .frame.recovery { fill: #f8fafc; stroke: #9aabc3; }
+      .pill.stop { fill: #f7dfe2; }
+      .pill.execution { fill: #d5eee8; }
+      .tag { font-size: 13px; font-weight: 750; }
+      .tag.stop { fill: #892d3a; }
+      .tag.execution { fill: #18544b; }
+      .guard { font-size: 13px; font-weight: 650; }
+      .phase { fill: #e8eff8; }
+      .phase-text { font-size: 13px; font-weight: 750; fill: #29486c; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1L9 5L1 9Z" fill="#28486c"/>
+    </marker>
+    <marker id="return-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#53677e" stroke-width="1.4"/>
+    </marker>
+    <marker id="error-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#b53a48" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1560" height="1210" class="background"/>
+  <rect x="8" y="24" width="184" height="53" rx="8" class="participant"/>
+  <text x="100" y="56" text-anchor="middle" class="participant-name">Participant</text>
+  <rect x="233" y="24" width="184" height="53" rx="8" class="participant"/>
+  <text x="325" y="46" text-anchor="middle" class="participant-name">API gRPC</text>
+  <text x="325" y="65" text-anchor="middle" class="participant-name">Admission</text>
+  <rect x="458" y="24" width="184" height="53" rx="8" class="participant"/>
+  <text x="550" y="46" text-anchor="middle" class="participant-name">Comptes et réservations</text>
+  <text x="550" y="65" text-anchor="middle" class="participant-name">de séance</text>
+  <rect x="683" y="24" width="184" height="53" rx="8" class="participant"/>
+  <text x="775" y="46" text-anchor="middle" class="participant-name">Journal des</text>
+  <text x="775" y="65" text-anchor="middle" class="participant-name">commandes</text>
+  <rect x="908" y="24" width="184" height="53" rx="8" class="participant book"/>
+  <text x="1000" y="56" text-anchor="middle" class="participant-name">Moteur de matching</text>
+  <rect x="1133" y="24" width="184" height="53" rx="8" class="participant"/>
+  <text x="1225" y="46" text-anchor="middle" class="participant-name">Diffusion</text>
+  <text x="1225" y="65" text-anchor="middle" class="participant-name">des événements</text>
+  <rect x="1358" y="24" width="184" height="53" rx="8" class="participant core"/>
+  <text x="1450" y="46" text-anchor="middle" class="participant-name">Execution Core</text>
+  <text x="1450" y="65" text-anchor="middle" class="participant-name">et historique</text>
+  <rect x="30" y="205" width="630" height="53" rx="8" class="frame stop"/>
+  <rect x="30" y="267" width="870" height="53" rx="8" class="frame recovery"/>
+  <rect x="30" y="414" width="810" height="57" rx="8" class="frame stop"/>
+  <rect x="304" y="623" width="1226" height="211" rx="8" class="frame execution"/>
+  <path d="M100 77V1152" class="lifeline"/>
+  <path d="M325 77V1152" class="lifeline"/>
+  <path d="M550 77V1152" class="lifeline"/>
+  <path d="M775 77V1152" class="lifeline"/>
+  <path d="M1000 77V1152" class="lifeline"/>
+  <path d="M1225 77V1152" class="lifeline"/>
+  <path d="M1450 77V1152" class="lifeline"/>
+  <rect x="30" y="96" width="1500" height="29" rx="8" class="phase"/>
+  <text x="45" y="116" text-anchor="start" class="phase-text">Admission et réservation</text>
+  <path d="M100 155H325" class="call" marker-end="url(#arrow)"/>
+  <text x="212.5" y="144" text-anchor="middle" class="message">Soumettre avec requestId</text>
+  <path d="M325 176h24v20h-24" class="call" marker-end="url(#arrow)"/>
+  <text x="363" y="191" text-anchor="start" class="message">Vérifier l’identité, retrouver le compte et le groupe, contrôler l’ordre</text>
+  <text x="42" y="223" class="guard">break [Identité inconnue ou ordre invalide]</text>
+  <path d="M325 247H100" class="reject" marker-end="url(#error-arrow)"/>
+  <text x="212" y="239" text-anchor="middle" class="message error-text">Refuser avec le motif</text>
+  <text x="42" y="285" class="guard">break [requestId déjà reçu pour ce compte]</text>
+  <path d="M325 312H100" class="return" marker-end="url(#return-arrow)"/>
+  <text x="212" y="304" text-anchor="middle" class="message">Renvoyer le résultat initial</text>
+  <text x="369" y="304" class="guard">Si le contenu diffère, refuser la réutilisation de l’identifiant.</text>
+  <g transform="translate(0 64)">
+  <path d="M325 291H550" class="call" marker-end="url(#arrow)"/>
+  <text x="438" y="281" text-anchor="middle" class="message">Vérifier et réserver le disponible</text>
+  <path d="M325 337H775" class="call" marker-end="url(#arrow)"/>
+  <text x="550" y="327" text-anchor="middle" class="message">Si la réserve est obtenue, journaliser dans la même transaction</text>
+  <text x="42" y="369" class="guard">break [Disponible insuffisant ou échec de la transaction]</text>
+  <path d="M325 397H100" class="reject" marker-end="url(#error-arrow)"/>
+  <text x="212" y="387" text-anchor="middle" class="message error-text">Signaler l’échec</text>
+  <text x="369" y="390" class="guard">Aucune commande admise, aucune réserve conservée.</text>
+  <path d="M775 440H325" class="return" marker-end="url(#return-arrow)"/>
+  <text x="550" y="429" text-anchor="middle" class="message">Commande et réserve confirmées ensemble</text>
+  <path d="M325 475H100" class="return" marker-end="url(#return-arrow)"/>
+  <text x="212.5" y="464" text-anchor="middle" class="message">Confirmer avec l’orderId créé</text>
+  <rect x="30" y="507" width="1500" height="29" rx="8" class="phase"/>
+  <text x="45" y="527" text-anchor="start" class="phase-text">Traitement du carnet</text>
+  <text x="325" y="582" text-anchor="start" class="guard">[Ordre admis]</text>
+  <path d="M1000 623H775" class="call" marker-end="url(#arrow)"/>
+  <text x="887.5" y="612" text-anchor="middle" class="message">Lire la commande</text>
+  <path d="M1000 650h24v20h-24" class="call" marker-end="url(#arrow)"/>
+  <text x="1038" y="665" text-anchor="start" class="message">Vérifier en priorité prix-temps avant tout échange</text>
+  <path d="M1000 700h24v20h-24" class="call" marker-end="url(#arrow)"/>
+  <text x="1038" y="702" text-anchor="start" class="message">[Même groupe atteint] Annuler l’ordre entrant en entier</text>
+  <text x="1038" y="723" text-anchor="start" class="message">[Sinon] Exécuter au prix de chaque ordre déjà au carnet</text>
+  <text x="1038" y="742" text-anchor="start" class="message">Traiter le reliquat</text>
+  <path d="M1000 755H1225" class="return" marker-end="url(#return-arrow)"/>
+  <text x="1112.5" y="766" text-anchor="middle" class="message">Publier les événements numérotés et le motif d’annulation</text>
+  <rect x="30" y="790" width="1500" height="29" rx="8" class="phase"/>
+  <text x="45" y="810" text-anchor="start" class="phase-text">Consommation des événements</text>
+  <path d="M1225 855H550" class="return" marker-end="url(#return-arrow)"/>
+  <text x="887.5" y="838" text-anchor="middle" class="message">[Annulation] Libérer la réserve de l’ordre entrant</text>
+  <text x="887.5" y="867" text-anchor="middle" class="message">[Trade] Appliquer l’exécution aux positions et aux réserves</text>
+  <path d="M1225 912H325" class="return" marker-end="url(#return-arrow)"/>
+  <text x="775" y="901" text-anchor="middle" class="message">Transmettre les événements aux propriétaires concernés</text>
+  <path d="M325 968H100" class="return" marker-end="url(#return-arrow)"/>
+  <text x="212.5" y="957" text-anchor="middle" class="message">Notifier le statut, les quantités et le motif</text>
+  <path d="M1225 1022H1450" class="return" marker-end="url(#return-arrow)"/>
+  <text x="1337.5" y="1011" text-anchor="middle" class="message">[Si trade] Enregistrer le trade</text>
+  <text x="47" y="1080" text-anchor="start" class="guard">Comptes et historique appliquent chaque executionId une seule fois. Le disponible est à jour avant toute nouvelle réservation qui en dépend.</text>
+  <text x="47" y="1104" text-anchor="start" class="guard">Les ordres restent actifs pendant une coupure. À la reconnexion, le flux privé renvoie l’état courant des ordres et des trades avant de reprendre.</text>
+  <text x="47" y="1128" text-anchor="start" class="guard">En reprise, rejouer les commandes dans leur ordre d’origine et réutiliser leurs identifiants et horodatages journalisés.</text>
+  </g>
+</svg>

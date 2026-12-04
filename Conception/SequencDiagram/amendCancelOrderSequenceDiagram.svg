@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="fr" viewBox="0 0 1460 980" width="100%" role="img" aria-labelledby="title description">
+  <title id="title">Serengeti — Annuler ou remplacer un ordre</title>
+  <desc id="description">Le moteur traite les demandes dans l’ordre du journal, à partir de l’état courant de l’ordre et de son reliquat.</desc>
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, sans-serif; fill: #172742; }
+      .background { fill: #f8fafc; }
+      .participant { fill: #fff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .participant.book { fill: #eef5ff; stroke: #8eafe0; }
+      .participant.core { fill: #ebf8f5; stroke: #86bcb1; }
+      .participant-name { font-size: 15px; font-weight: 700; }
+      .lifeline { fill: none; stroke: #a5b3c7; stroke-width: 1.2; stroke-dasharray: 5 5; }
+      .message { font-size: 14px; paint-order: stroke; stroke: #fff; stroke-width: 4; stroke-linejoin: round; }
+      .call, .return, .reject { fill: none; stroke-width: 1.6; }
+      .call { stroke: #28486c; }
+      .return { stroke: #53677e; stroke-dasharray: 6 4; }
+      .reject { stroke: #b53a48; stroke-dasharray: 6 4; }
+      .error-text { fill: #922d3b; font-weight: 600; stroke: #fff5f5; }
+      .frame { stroke-width: 1.3; }
+      .frame.stop { fill: #fff5f5; stroke: #e8b9bf; }
+      .frame.execution { fill: #f2fbf8; stroke: #9acbc1; }
+      .frame.recovery { fill: #f8fafc; stroke: #9aabc3; }
+      .pill.stop { fill: #f7dfe2; }
+      .pill.execution { fill: #d5eee8; }
+      .tag { font-size: 13px; font-weight: 750; }
+      .tag.stop { fill: #892d3a; }
+      .tag.execution { fill: #18544b; }
+      .guard { font-size: 13px; font-weight: 650; }
+      .phase { fill: #e8eff8; }
+      .phase-text { font-size: 13px; font-weight: 750; fill: #29486c; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1L9 5L1 9Z" fill="#28486c"/>
+    </marker>
+    <marker id="return-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#53677e" stroke-width="1.4"/>
+    </marker>
+    <marker id="error-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#b53a48" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect width="1460" height="980" class="background"/>
+  <rect x="10" y="22" width="210" height="42" rx="8" class="participant"/>
+  <text x="115" y="49" text-anchor="middle" class="participant-name">Banque</text>
+  <path d="M115 64V966" class="lifeline"/>
+  <rect x="265" y="22" width="210" height="42" rx="8" class="participant"/>
+  <text x="370" y="49" text-anchor="middle" class="participant-name">API gRPC</text>
+  <path d="M370 64V966" class="lifeline"/>
+  <rect x="520" y="22" width="210" height="42" rx="8" class="participant"/>
+  <text x="625" y="49" text-anchor="middle" class="participant-name">Journal des commandes</text>
+  <path d="M625 64V426" class="lifeline"/>
+  <rect x="860" y="22" width="210" height="42" rx="8" class="participant"/>
+  <text x="965" y="49" text-anchor="middle" class="participant-name">Moteur de matching</text>
+  <path d="M965 64V934" class="lifeline"/>
+  <rect x="1210" y="22" width="210" height="42" rx="8" class="participant"/>
+  <text x="1315" y="49" text-anchor="middle" class="participant-name">Comptes de séance</text>
+  <path d="M1315 64V780" class="lifeline"/>
+  <rect x="22" y="79" width="1416" height="30" rx="8" class="phase"/>
+  <text x="38" y="99" text-anchor="start" class="phase-text">Réception de la demande</text>
+  <path d="M115 150H370" class="call" marker-end="url(#arrow)"/>
+  <text x="242.5" y="140" text-anchor="middle" class="message">Annuler ou remplacer un ordre</text>
+  <path d="M370 182h32v10h-32" class="call" marker-end="url(#arrow)"/>
+  <text x="415" y="182" text-anchor="start" class="message">Vérifier l’identité et le propriétaire</text>
+  <path d="M370 234H625" class="call" marker-end="url(#arrow)"/>
+  <text x="497.5" y="224" text-anchor="middle" class="message">Journaliser la commande</text>
+  <path d="M625 273H370" class="return" marker-end="url(#return-arrow)"/>
+  <text x="497.5" y="263" text-anchor="middle" class="message">Commande durable</text>
+  <path d="M370 314H115" class="return" marker-end="url(#return-arrow)"/>
+  <text x="242.5" y="304" text-anchor="middle" class="message">Confirmer la réception</text>
+  <rect x="22" y="338" width="1416" height="30" rx="8" class="phase"/>
+  <text x="38" y="358" text-anchor="start" class="phase-text">Traitement dans l’ordre du journal</text>
+  <path d="M965 410H625" class="call" marker-end="url(#arrow)"/>
+  <text x="795.0" y="400" text-anchor="middle" class="message">Lire la commande suivante</text>
+  <path d="M965 442h32v10h-32" class="call" marker-end="url(#arrow)"/>
+  <text x="1010" y="442" text-anchor="start" class="message">Relire le statut et le cumul exécuté</text>
+  <text x="52" y="482" text-anchor="start" class="guard">Ordre devenu terminal : refuser et transmettre le motif.</text>
+  <rect x="22" y="503" width="1416" height="30" rx="8" class="phase"/>
+  <text x="38" y="523" text-anchor="start" class="phase-text">Si annulation et ordre encore actif</text>
+  <path d="M965 570H1315" class="call" marker-end="url(#arrow)"/>
+  <text x="1140.0" y="560" text-anchor="middle" class="message">Retirer le reliquat et libérer sa réserve</text>
+  <text x="52" y="599" text-anchor="start" class="guard">Exemple : il restait 60 titres à la demande. Si 20 s’exécutent avant son traitement, seuls les 40 restants sont annulés.</text>
+  <rect x="22" y="620" width="1416" height="30" rx="8" class="phase"/>
+  <text x="38" y="640" text-anchor="start" class="phase-text">Si remplacement et ordre encore actif</text>
+  <text x="52" y="680" text-anchor="start" class="guard">Calculer le nouveau reliquat : total demandé moins les exécutions cumulées. Contrôler le croisement avec le même groupe avant le retrait.</text>
+  <path d="M965 722H1315" class="call" marker-end="url(#arrow)"/>
+  <text x="1140.0" y="712" text-anchor="middle" class="message">Vérifier le delta de réserve</text>
+  <path d="M1315 762H965" class="return" marker-end="url(#return-arrow)"/>
+  <text x="1140.0" y="752" text-anchor="middle" class="message">Ressources disponibles ou motif du refus</text>
+  <text x="52" y="795" text-anchor="start" class="guard">En cas de refus, conserver l’ordre initial, sa priorité et sa réserve. En cas de succès, remplacer le reliquat et ajuster la réserve ensemble.</text>
+  <text x="52" y="822" text-anchor="start" class="guard">Le nouvel ordre reçoit un nouvel identifiant et une nouvelle priorité, puis suit le matching habituel.</text>
+  <rect x="22" y="848" width="1416" height="30" rx="8" class="phase"/>
+  <text x="38" y="868" text-anchor="start" class="phase-text">Résultat du traitement</text>
+  <path d="M965 918H370" class="return" marker-end="url(#return-arrow)"/>
+  <text x="667.5" y="908" text-anchor="middle" class="message">Transmettre l’annulation, le remplacement ou le refus</text>
+  <path d="M370 955H115" class="return" marker-end="url(#return-arrow)"/>
+  <text x="242.5" y="945" text-anchor="middle" class="message">Notifier la banque propriétaire</text>
+</svg>

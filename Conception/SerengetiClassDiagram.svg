@@ -1,0 +1,550 @@
+<svg xml:lang="en" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1814 2440" width="100%" role="img" aria-labelledby="title description">
+  <title id="title">Serengeti — UML Class Diagram V3</title>
+  <desc id="description">Serengeti class diagram. Order admission and execution, central account registry, account and order book queries, market sessions, and settlement.</desc>
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, sans-serif; fill: #172742; }
+      .background { fill: #f7f9fc; }
+      .title { font-size: 32px; font-weight: 750; }
+      .subtitle { font-size: 16px; fill: #475569; }
+      .scope { font-size: 12px; font-weight: 720; letter-spacing: 1px; fill: #375476; }
+      .class-body { fill: #fff; stroke: #8297b2; stroke-width: 1.5; }
+      .class-head { stroke: #8297b2; stroke-width: 1.5; }
+      .class-head.service, .class-head.boundary { fill: #dceaff; }
+      .class-head.entity { fill: #d8efe8; }
+      .class-head.value, .class-head.data { fill: #fbeacb; }
+      .class-head.enumeration { fill: #e9e1f7; }
+      .divider { fill: none; stroke: #c3cede; stroke-width: 1; }
+      .class-name { font-size: 20px; font-weight: 740; }
+      .stereotype { font-size: 12px; fill: #435773; }
+      .member { font-size: 14px; font-weight: 510; font-variant-numeric: tabular-nums; }
+      .association, .dependency { fill: none; stroke: #425775; stroke-width: 1.6; }
+      .dependency { stroke: #536e92; stroke-dasharray: 7 5; }
+      .relation-label, .cardinality { font-size: 14px; paint-order: stroke; stroke: #f7f9fc; stroke-width: 7; stroke-linejoin: round; }
+      .cardinality { font-weight: 750; }
+    </style>
+    <marker id="dependency-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#64748b" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1814" height="2440" class="background"/>
+  <text x="46" y="62" class="title">Serengeti</text>
+  <text x="46" y="97" class="subtitle">UML Class Diagram · Trading Platform V2</text>
+  <path d="M46 118H1768" class="divider"/>
+  <g aria-label="Participant">
+    <rect x="46" y="148" width="290" height="105" class="class-body" rx="8"/>
+    <path d="M46 193V158q0 -9 8 -9h274q8 0 8 9v36Z" class="class-head entity"/>
+    <path d="M46 193h290" class="divider"/>
+    <text x="59" y="177" class="class-name">Participant</text>
+    <text x="59" y="219" class="member">− participantId: String</text>
+    <text x="59" y="243" class="member">− name: String</text>
+  </g>
+  <g aria-label="TradingInterface">
+    <rect x="404" y="148" width="290" height="285" class="class-body" rx="8"/>
+    <path d="M404 193V158q0 -9 8 -9h274q8 0 8 9v36Z" class="class-head boundary"/>
+    <path d="M404 193h290" class="divider"/>
+    <text x="417" y="177" class="class-name">Trading API</text>
+    <text x="682" y="177" class="stereotype" text-anchor="end">« gRPC »</text>
+    <text x="417" y="219" class="member">+ submitOrder(request: OrderRequest)</text>
+    <text x="431" y="235" class="member">: OrderResult</text>
+    <text x="417" y="259" class="member">+ amendOrder(id: String,</text>
+    <text x="431" y="275" class="member" style="font-size: 12.8px">changes: OrderAmendment): OrderResult</text>
+    <text x="417" y="299" class="member">+ cancelOrder(id: String): OrderResult</text>
+    <text x="417" y="323" class="member">+ getPortfolio(): Portfolio</text>
+    <text x="417" y="347" class="member">+ getActiveOrders(): List&lt;Order&gt;</text>
+    <text x="417" y="371" class="member" style="font-size: 12px">+ getOrderBook(symbol: String): BookView</text>
+    <text x="417" y="396" class="member" style="font-size: 13px">+ getTradeHistory(): List&lt;TradeView&gt;</text>
+    <text x="417" y="413" class="member" style="font-size: 12px">+ getLastTradePrice(symbol: String)</text>
+    <text x="431" y="429" class="member" style="font-size: 12px">: Decimal [0..1]</text>
+  </g>
+  <g aria-label="MarketReadService">
+    <rect x="762" y="148" width="290" height="132" class="class-body" rx="8"/>
+    <path d="M762 193V158q0 -9 8 -9h274q8 0 8 9v36Z" class="class-head service"/>
+    <path d="M762 193h290" class="divider"/>
+    <text x="775" y="177" class="class-name">MarketReadService</text>
+    <text x="1040" y="177" class="stereotype" text-anchor="end">« service »</text>
+    <text x="775" y="219" class="member" style="font-size: 12px">+ getOrderBook(symbol: String): BookView</text>
+    <text x="775" y="243" class="member">+ getTrades(): List&lt;Trade&gt;</text>
+    <text x="775" y="259" class="member" style="font-size: 12px">+ getLastTradePrice(symbol: String)</text>
+    <text x="789" y="275" class="member" style="font-size: 12px">: Decimal [0..1]</text>
+  </g>
+  <g aria-label="Market">
+    <rect x="1120" y="148" width="290" height="177" class="class-body" rx="8"/>
+    <path d="M1120 193V158q0 -9 8 -9h274q8 0 8 9v36Z" class="class-head service"/>
+    <path d="M1120 193h290" class="divider"/>
+    <text x="1133" y="177" class="class-name">Market</text>
+    <text x="1398" y="177" class="stereotype" text-anchor="end">« service »</text>
+    <text x="1133" y="219" class="member">+ openSession(date: Date): void</text>
+    <text x="1133" y="243" class="member">+ closeSession(): void</text>
+    <text x="1133" y="267" class="member">+ acceptsOrders(): Boolean</text>
+    <text x="1133" y="291" class="member">+ getCurrentSession(): MarketSession</text>
+    <text x="1133" y="315" class="member">+ stopAdmissions(): void</text>
+  </g>
+  <g aria-label="MarketSession">
+    <rect x="1478" y="148" width="290" height="177" class="class-body" rx="8"/>
+    <path d="M1478 193V158q0 -9 8 -9h274q8 0 8 9v36Z" class="class-head entity"/>
+    <path d="M1478 193h290" class="divider"/>
+    <text x="1491" y="177" class="class-name">MarketSession</text>
+    <text x="1491" y="219" class="member">− sessionId: String</text>
+    <text x="1491" y="243" class="member">− date: Date</text>
+    <text x="1491" y="267" class="member">− status: SessionStatus</text>
+    <text x="1491" y="291" class="member">− closedAt: DateTime [0..1]</text>
+    <text x="1491" y="315" class="member">− settledAt: DateTime [0..1]</text>
+  </g>
+  <g aria-label="SessionAccounts">
+    <rect x="46" y="444" width="290" height="370" class="class-body" rx="8"/>
+    <path d="M46 489V453q0 -9 8 -9h274q8 0 8 9v36Z" class="class-head service"/>
+    <path d="M46 489h290" class="divider"/>
+    <text x="59" y="473" class="class-name">SessionAccounts</text>
+    <text x="324" y="473" class="stereotype" text-anchor="end">« service »</text>
+    <text x="59" y="514" class="member" style="font-size: 12px">+ loadOpeningBalances(): void</text>
+    <text x="59" y="554" class="member" style="font-size: 12px">+ reserveCash(accountId: String,</text>
+    <text x="59" y="570" class="member" style="font-size: 12px">    amount: Decimal): Reservation</text>
+    <text x="59" y="595" class="member" style="font-size: 12px">+ reserveSecurities(accountId: String,</text>
+    <text x="59" y="611" class="member" style="font-size: 12px">    symbol: String, qty: Integer): Reservation</text>
+    <text x="59" y="635" class="member" style="font-size: 12px">+ applyExecution(trade: Trade): void</text>
+    <text x="59" y="659" class="member" style="font-size: 12px">+ releaseOpenReserve(id: String): void</text>
+    <text x="59" y="683" class="member" style="font-size: 12px">+ replaceOpenReserve(reservationId: String,</text>
+    <text x="59" y="699" class="member" style="font-size: 12px">    newOpenAmount: Decimal): Reservation</text>
+    <text x="59" y="739" class="member" style="font-size: 12px">+ getAvailableCash(accountId: String): Decimal</text>
+    <text x="59" y="763" class="member" style="font-size: 12px">+ getAvailableSecurities(accountId: String,</text>
+    <text x="59" y="779" class="member" style="font-size: 12px">    symbol: String): Integer</text>
+    <text x="59" y="803" class="member" style="font-size: 12px">+ getPortfolio(accountId: String): Portfolio</text>
+  </g>
+  <g aria-label="OrderBookEngine">
+    <rect x="404" y="444" width="290" height="346" class="class-body" rx="8"/>
+    <path d="M404 489V453q0 -9 8 -9h274q8 0 8 9v36Z" class="class-head service"/>
+    <path d="M404 489h290" class="divider"/>
+    <text x="417" y="473" class="class-name">OrderBookEngine</text>
+    <text x="682" y="473" class="stereotype" text-anchor="end">« service »</text>
+    <text x="417" y="514" class="member" style="font-size: 12px">+ process(command: OrderCommand): void</text>
+    <text x="417" y="532" class="member" style="font-size: 12px">Process commands in journal order</text>
+    <text x="417" y="554" class="member" style="font-size: 12px">− getBook(symbol: String): OrderBook</text>
+    <text x="417" y="595" class="member" style="font-size: 12px">− wouldMatchSameGroup(order: Order)</text>
+    <text x="417" y="611" class="member" style="font-size: 12px">    : Boolean</text>
+    <text x="417" y="629" class="member" style="font-size: 12px">Check in price-time order before matching</text>
+    <text x="417" y="651" class="member" style="font-size: 12px">− match(order: Order): void</text>
+    <text x="417" y="669" class="member" style="font-size: 12px">Each execution uses the resting order’s price</text>
+    <text x="417" y="691" class="member" style="font-size: 12px">− applyFill(trade: Trade): void</text>
+    <text x="417" y="708" class="member" style="font-size: 12px">Same group: cancel an incoming order</text>
+    <text x="417" y="724" class="member" style="font-size: 12px">or reject a replacement and keep the original</text>
+    <text x="417" y="739" class="member" style="font-size: 12px">− publishExecution(trade: Trade): void</text>
+    <text x="417" y="762" class="member" style="font-size: 12px">+ snapshotOpenOrders(): List&lt;Order&gt;</text>
+    <text x="417" y="780" class="member" style="font-size: 12px">+ restoreOrders(orders: List&lt;Order&gt;): void</text>
+  </g>
+  <g aria-label="OrderBook">
+    <rect x="762" y="444" width="290" height="237" class="class-body" rx="8"/>
+    <path d="M762 489V453q0 -9 8 -9h274q8 0 8 9v36Z" class="class-head entity"/>
+    <path d="M762 489h290" class="divider"/>
+    <text x="775" y="473" class="class-name">OrderBook</text>
+    <text x="775" y="514" class="member">− symbol: String</text>
+    <path d="M762 524h290" class="divider"/>
+    <text x="775" y="550" class="member">+ addOrder(order: Order): void</text>
+    <text x="775" y="574" class="member">+ removeOrder(orderId: String): void</text>
+    <text x="775" y="598" class="member">+ getBids(): List&lt;Order&gt;</text>
+    <text x="775" y="622" class="member">+ getAsks(): List&lt;Order&gt;</text>
+    <text x="775" y="646" class="member">+ getBestBid(): Decimal [0..1]</text>
+    <text x="775" y="670" class="member">+ getBestAsk(): Decimal [0..1]</text>
+  </g>
+  <g aria-label="OrderRequest">
+    <rect x="1478" y="444" width="290" height="193" class="class-body" rx="8"/>
+    <path d="M1478 489V453q0 -9 8 -9h274q8 0 8 9v36Z" class="class-head data"/>
+    <path d="M1478 489h290" class="divider"/>
+    <text x="1491" y="473" class="class-name">OrderRequest</text>
+    <text x="1756" y="473" class="stereotype" text-anchor="end">« data »</text>
+    <text x="1491" y="514" class="member">− symbol: String</text>
+    <text x="1491" y="530" class="member" style="font-size: 12px">− side: Side</text>
+    <text x="1491" y="553" class="member">− type: OrderType</text>
+    <text x="1491" y="577" class="member">− quantity: Integer</text>
+    <text x="1491" y="601" class="member">− limitPrice: Decimal</text>
+    <text x="1491" y="625" class="member">− requestId: String</text>
+  </g>
+  <g aria-label="TradingAccount">
+    <rect x="46" y="854" width="290" height="177" class="class-body" rx="8"/>
+    <path d="M46 899V864q0 -9 8 -9h274q8 0 8 9v36Z" class="class-head entity"/>
+    <path d="M46 899h290" class="divider"/>
+    <text x="59" y="883" class="class-name">TradingAccount</text>
+    <text x="59" y="925" class="member">− accountId: String</text>
+    <text x="59" y="949" class="member">− totalCash: Decimal</text>
+    <text x="59" y="973" class="member">− positions: List&lt;Position&gt;</text>
+    <text x="59" y="997" class="member">+ /availableCash: Decimal</text>
+    <text x="59" y="1021" class="member">− groupId: String</text>
+  </g>
+  <g aria-label="Order">
+    <rect x="404" y="854" width="290" height="333" class="class-body" rx="8"/>
+    <path d="M404 899V864q0 -9 8 -9h274q8 0 8 9v36Z" class="class-head entity"/>
+    <path d="M404 899h290" class="divider"/>
+    <text x="417" y="883" class="class-name">Order</text>
+    <text x="417" y="925" class="member">− orderId: String</text>
+    <text x="417" y="949" class="member">− accountId: String</text>
+    <text x="417" y="970" class="member">− side: Side</text>
+    <text x="417" y="991" class="member">− type: OrderType</text>
+    <text x="417" y="1010" class="member" style="font-size: 12px">− symbol: String</text>
+    <text x="417" y="1030" class="member">− quantity: Integer</text>
+    <text x="417" y="1050" class="member">− filledQuantity: Integer</text>
+    <text x="417" y="1069" class="member">+ /remainingQuantity: Integer</text>
+    <text x="417" y="1094" class="member">− limitPrice: Decimal</text>
+    <text x="417" y="1118" class="member">− status: OrderStatus</text>
+    <text x="417" y="1142" class="member">− createdAt: DateTime</text>
+    <path d="M404 1152h290" class="divider"/>
+    <text x="417" y="1177" class="member">+ cancel(): void</text>
+  </g>
+  <g aria-label="Reservation">
+    <rect x="762" y="854" width="290" height="153" class="class-body" rx="8"/>
+    <path d="M762 899V864q0 -9 8 -9h274q8 0 8 9v36Z" class="class-head entity"/>
+    <path d="M762 899h290" class="divider"/>
+    <text x="775" y="883" class="class-name">Reservation</text>
+    <text x="775" y="925" class="member">− reservationId: String</text>
+    <text x="775" y="949" class="member">− resource: ReservationResource</text>
+    <text x="775" y="973" class="member">− reservedForOpenOrder: Decimal</text>
+    <text x="775" y="997" class="member">− dueAtSettlement: Decimal</text>
+  </g>
+  <g aria-label="ExecutionCore">
+    <rect x="1120" y="854" width="290" height="201" class="class-body" rx="8"/>
+    <path d="M1120 899V864q0 -9 8 -9h274q8 0 8 9v36Z" class="class-head service"/>
+    <path d="M1120 899h290" class="divider"/>
+    <text x="1133" y="883" class="class-name">ExecutionCore</text>
+    <text x="1398" y="883" class="stereotype" text-anchor="end">« service »</text>
+    <text x="1133" y="925" class="member" style="font-size: 12px">+ onExecution(trade: Trade): void</text>
+    <text x="1133" y="965" class="member" style="font-size: 12px">− recordOnce(executionId: String,</text>
+    <text x="1133" y="981" class="member" style="font-size: 12px">    trade: Trade): void</text>
+  </g>
+  <g aria-label="OrderAmendment" transform="translate(-358 -411)">
+    <rect x="1478" y="854" width="290" height="105" class="class-body" rx="8"/>
+    <path d="M1478 899V864q0 -9 8 -9h274q8 0 8 9v36Z" class="class-head data"/>
+    <path d="M1478 899h290" class="divider"/>
+    <text x="1491" y="883" class="class-name">OrderAmendment</text>
+    <text x="1756" y="883" class="stereotype" text-anchor="end">« data »</text>
+    <text x="1491" y="925" class="member">− newTotalQuantity: Integer</text>
+    <text x="1491" y="949" class="member">− limitPrice: Decimal</text>
+  </g>
+  <g aria-label="Portfolio">
+    <rect x="46" y="1199" width="290" height="183" class="class-body" rx="8"/>
+    <path d="M46 1244V1209q0 -9 8 -9h274q8 0 8 9v36Z" class="class-head value"/>
+    <path d="M46 1244h290" class="divider"/>
+    <text x="59" y="1228" class="class-name">Portfolio</text>
+    <text x="324" y="1228" class="stereotype" text-anchor="end">« view »</text>
+    <text x="59" y="1270" class="member">+ /totalCash: Decimal</text>
+    <text x="59" y="1294" class="member">+ /availableCash: Decimal</text>
+    <text x="59" y="1315" class="member">+ /realizedSessionPnL: Decimal</text>
+    <text x="59" y="1333" class="member" style="font-size: 12px">Weighted average cost, no exchange fees</text>
+    <text x="59" y="1354" class="member">+ /sessionPnL: Decimal [0..1]</text>
+    <text x="59" y="1372" class="member" style="font-size: 12px">Portfolio value change at closing prices</text>
+  </g>
+  <g aria-label="OrderResult">
+    <rect x="404" y="1199" width="290" height="201" class="class-body" rx="8"/>
+    <path d="M404 1244V1209q0 -9 8 -9h274q8 0 8 9v36Z" class="class-head data"/>
+    <path d="M404 1244h290" class="divider"/>
+    <text x="417" y="1228" class="class-name">OrderResult</text>
+    <text x="682" y="1228" class="stereotype" text-anchor="end">« data »</text>
+    <text x="417" y="1270" class="member">− outcome: OrderOutcome</text>
+    <text x="417" y="1294" class="member">− orderId: String [0..1]</text>
+    <text x="417" y="1318" class="member">− orderStatus: OrderStatus [0..1]</text>
+    <text x="417" y="1342" class="member">− filledQuantity: Integer [0..1]</text>
+    <text x="417" y="1366" class="member">− remainingQuantity: Integer [0..1]</text>
+    <text x="417" y="1390" class="member">− rejectionReason: String [0..1]</text>
+  </g>
+  <g aria-label="OrderCommand">
+    <rect x="762" y="1199" width="290" height="285" class="class-body" rx="8"/>
+    <path d="M762 1244V1209q0 -9 8 -9h274q8 0 8 9v36Z" class="class-head data"/>
+    <path d="M762 1244h290" class="divider"/>
+    <text x="775" y="1228" class="class-name" style="font-size: 16px">OrderCommand</text>
+    <text x="1040" y="1228" class="stereotype" text-anchor="end">« instruction »</text>
+    <text x="775" y="1270" class="member" style="font-size: 12px">− sequence: Integer</text>
+    <text x="775" y="1294" class="member" style="font-size: 12px">− accountId: String</text>
+    <text x="775" y="1318" class="member" style="font-size: 12px">− groupId: String</text>
+    <text x="775" y="1342" class="member" style="font-size: 12px">− symbol: String</text>
+    <text x="775" y="1366" class="member" style="font-size: 12px">− orderId: String</text>
+    <text x="775" y="1390" class="member" style="font-size: 12px">− reservationId: String [0..1]</text>
+    <text x="775" y="1412" class="member" style="font-size: 12px">− action: Submit | Replace | Cancel</text>
+    <text x="775" y="1434" class="member" style="font-size: 12px">− request: OrderRequest [0..1]</text>
+    <text x="775" y="1456" class="member" style="font-size: 12px">− amendment: OrderAmendment [0..1]</text>
+    <text x="775" y="1475" class="member" style="font-size: 12px">− acceptedAt: DateTime</text>
+  </g>
+  <g aria-label="Trade">
+    <rect x="1120" y="1199" width="290" height="298" class="class-body" rx="8"/>
+    <path d="M1120 1244V1209q0 -9 8 -9h274q8 0 8 9v36Z" class="class-head entity"/>
+    <path d="M1120 1244h290" class="divider"/>
+    <text x="1133" y="1228" class="class-name">Trade</text>
+    <text x="1133" y="1270" class="member">− tradeId: String</text>
+    <text x="1133" y="1294" class="member">− executedQuantity: Integer</text>
+    <text x="1133" y="1318" class="member">− executionPrice: Decimal</text>
+    <text x="1133" y="1342" class="member">− executedAt: DateTime</text>
+    <text x="1133" y="1390" class="member">− executionId: String</text>
+    <text x="1147" y="1415" class="member">{executionId unique across trades}</text>
+    <text x="1133" y="1439" class="member">− buyOrder: Order</text>
+    <text x="1133" y="1463" class="member">− sellOrder: Order</text>
+    <text x="1133" y="1487" class="member">− session: MarketSession</text>
+  </g>
+  <g aria-label="TradeView">
+    <rect x="1478" y="1199" width="290" height="232" class="class-body" rx="8"/>
+    <path d="M1478 1244V1209q0 -9 8 -9h274q8 0 8 9v36Z" class="class-head value"/>
+    <path d="M1478 1244h290" class="divider"/>
+    <text x="1491" y="1228" class="class-name">TradeView</text>
+    <text x="1756" y="1228" class="stereotype" text-anchor="end">« private view »</text>
+    <text x="1491" y="1270" class="member">− tradeId: String</text>
+    <text x="1491" y="1294" class="member">− symbol: String</text>
+    <text x="1491" y="1318" class="member">− side: Side</text>
+    <text x="1491" y="1342" class="member">− executionPrice: Decimal</text>
+    <text x="1491" y="1366" class="member">− executedQuantity: Integer</text>
+    <text x="1491" y="1390" class="member">− executedAt: DateTime</text>
+    <text x="1491" y="1416" class="member" style="font-size: 12px">Only trades for the authenticated account</text>
+  </g>
+  <g aria-label="Position">
+    <rect x="46" y="1488" width="290" height="153" class="class-body" rx="8"/>
+    <path d="M46 1533V1497q0 -9 8 -9h274q8 0 8 9v36Z" class="class-head value"/>
+    <path d="M46 1533h290" class="divider"/>
+    <text x="59" y="1517" class="class-name">Position</text>
+    <text x="324" y="1517" class="stereotype" text-anchor="end">« view »</text>
+    <text x="59" y="1558" class="member">− symbol: String</text>
+    <text x="59" y="1582" class="member">+ /totalQuantity: Integer</text>
+    <text x="59" y="1606" class="member" style="font-size: 12px">+ /availableQuantity: Integer</text>
+    <text x="59" y="1630" class="member" style="font-size: 12px">− averageAcquisitionCost: Decimal [0..1]</text>
+  </g>
+  <g aria-label="TradeHistory" transform="translate(0 32)">
+    <rect x="1120" y="1488" width="290" height="225" class="class-body" rx="8"/>
+    <path d="M1120 1533V1497q0 -9 8 -9h274q8 0 8 9v36Z" class="class-head service"/>
+    <path d="M1120 1533h290" class="divider"/>
+    <text x="1133" y="1517" class="class-name">TradeHistory</text>
+    <text x="1398" y="1517" class="stereotype" text-anchor="end">« service »</text>
+    <text x="1133" y="1558" class="member">+ recordTrade(trade: Trade): void</text>
+    <text x="1133" y="1582" class="member">+ listTradesForOrder(id: String)</text>
+    <text x="1147" y="1599" class="member">: List&lt;Trade&gt;</text>
+    <text x="1133" y="1623" class="member" style="font-size: 12px">+ getLastTrade(symbol: String): Trade [0..1]</text>
+    <text x="1133" y="1647" class="member">+ findByExecutionId(id: String)</text>
+    <text x="1147" y="1663" class="member">: Trade</text>
+    <text x="1133" y="1687" class="member">+ getSessionTrades(sessionId: String)</text>
+    <text x="1147" y="1703" class="member">: List&lt;Trade&gt;</text>
+  </g>
+
+  <!-- Participant interface and market sessions -->
+  <path d="M336 205H404" class="dependency" marker-end="url(#dependency-arrow)"/>
+  <path d="M694 205H762" class="dependency" marker-end="url(#dependency-arrow)"/>
+  <path d="M694 345H899" class="dependency"/>
+  <path d="M915 345H1623V444" class="dependency" marker-end="url(#dependency-arrow)"/>
+  <text x="1347" y="337" class="relation-label" text-anchor="middle">submitOrder input</text>
+  <path d="M694 365H899" class="dependency"/>
+  <path d="M915 365H1335V444" class="dependency" marker-end="url(#dependency-arrow)"/>
+  <text x="1152" y="357" class="relation-label" text-anchor="middle">amendOrder input</text>
+  <path d="M907 280V444" class="dependency" marker-end="url(#dependency-arrow)"/>
+  <path d="M1410 207H1478" class="association"/>
+  <text x="1417" y="198" class="cardinality">1</text>
+  <text x="1441" y="231" class="cardinality">0..*</text>
+
+  <!-- Order book, accounts, and reservations -->
+  <path d="M46 229H13V911H46" class="association"/>
+  <text x="28" y="221" class="cardinality">1</text>
+  <text x="21" y="903" class="cardinality">1</text>
+  <text x="67" y="370" class="relation-label" text-anchor="middle">holds</text>
+  <path d="M336 936H404" class="association"/>
+  <text x="342" y="928" class="cardinality">1</text>
+  <text x="375" y="957" class="cardinality">0..*</text>
+  <text x="370" y="907" class="relation-label" text-anchor="middle">owner account</text>
+  <path d="M191 814V854" class="association"/>
+  <text x="201" y="829" class="cardinality">1</text>
+  <text x="201" y="847" class="cardinality">0..*</text>
+  <path d="M694 506H762" class="dependency" marker-end="url(#dependency-arrow)"/>
+  <path d="M840 681V837H550V854" class="association"/>
+  <text x="849" y="702" class="cardinality">0..1</text>
+  <text x="560" y="844" class="cardinality">0..*</text>
+  <text x="728" y="831" class="relation-label" text-anchor="middle">active orders</text>
+  <path d="M219 1032V1193H901V1007" class="association"/>
+  <text x="229" y="1052" class="cardinality">1</text>
+  <text x="910" y="1028" class="cardinality">0..*</text>
+  <text x="794" y="1188" class="relation-label" text-anchor="middle">account reservations</text>
+  <path d="M694 936H762" class="association"/>
+  <text x="702" y="928" class="cardinality">1</text>
+  <text x="747" y="957" class="cardinality">1</text>
+  <path d="M165 1032V1199" class="association"/>
+  <text x="177" y="1052" class="cardinality">1</text>
+  <text x="177" y="1189" class="cardinality">1</text>
+  <text x="165" y="1117" class="relation-label" text-anchor="middle">account view</text>
+  <path d="M191 1382V1488" class="association"/>
+  <text x="202" y="1403" class="cardinality">1</text>
+  <text x="202" y="1478" class="cardinality">0..*</text>
+  <text x="191" y="1437" class="relation-label" text-anchor="middle">positions</text>
+
+  <!-- The history consumer records emitted executions. -->
+  <path d="M659 790V804H831" class="dependency"/>
+  <path d="M849 804H1265V854" class="dependency" marker-end="url(#dependency-arrow)"/>
+  <text x="994" y="797" class="relation-label" text-anchor="middle">publishes execution events</text>
+  <path d="M1265 1056V1199" class="dependency" marker-end="url(#dependency-arrow)"/>
+  <text x="1265" y="1094" class="relation-label" text-anchor="middle">records the trade once</text>
+  <path d="M1265 1520V1497" class="dependency" marker-end="url(#dependency-arrow)"/>
+
+  <g aria-label="Order replacement association">
+    <path d="M694 1090H741V1136H694" class="association"/>
+    <text x="703" y="1082" class="cardinality">0..1</text>
+    <text x="703" y="1157" class="cardinality">0..1</text>
+    <text x="752" y="1090" class="relation-label">replacement</text>
+    <text x="752" y="1139" class="relation-label">previous order</text>
+  </g>
+
+  <!-- Service calls for reading, execution, and settlement. -->
+  <g aria-label="Execution Core uses Trade History">
+    <path d="M1410 978H1430V1562H1410" class="dependency" marker-end="url(#dependency-arrow)"/>
+  </g>
+  <g aria-label="Market Read Service uses Trade History">
+    <path d="M1052 247H1073V337 M1073 373V397 M1073 443V781 M1073 825V1060 M1073 1076V1585H1120" class="dependency" marker-end="url(#dependency-arrow)"/>
+  </g>
+
+  <g transform="translate(0 -124)">
+  <text x="46" y="1871" class="scope">ENUMERATIONS</text>
+  <g aria-label="OrderStatus">
+    <rect x="46" y="1886" width="262" height="177" class="class-body" rx="8"/>
+    <path d="M46 1931V1895q0 -9 8 -9h246q8 0 8 9v36Z" class="class-head enumeration"/>
+    <path d="M46 1931h262" class="divider"/>
+    <text x="59" y="1915" class="class-name">OrderStatus</text>
+    <text x="296" y="1915" class="stereotype" text-anchor="end">« enum »</text>
+    <text x="59" y="1956" class="member">OPEN</text>
+    <text x="59" y="1980" class="member">PARTIALLY_FILLED</text>
+    <text x="59" y="2004" class="member">FILLED</text>
+    <text x="59" y="2029" class="member">CANCELLED</text>
+    <text x="59" y="2053" class="member">REPLACED</text>
+  </g>
+  <g aria-label="OrderOutcome">
+    <rect x="338" y="1886" width="262" height="105" class="class-body" rx="8"/>
+    <path d="M338 1931V1895q0 -9 8 -9h246q8 0 8 9v36Z" class="class-head enumeration"/>
+    <path d="M338 1931h262" class="divider"/>
+    <text x="351" y="1915" class="class-name">OrderOutcome</text>
+    <text x="588" y="1915" class="stereotype" text-anchor="end">« enum »</text>
+    <text x="351" y="1956" class="member">ACCEPTED</text>
+    <text x="351" y="1980" class="member">REJECTED</text>
+  </g>
+  <g aria-label="Side">
+    <rect x="630" y="1886" width="262" height="105" class="class-body" rx="8"/>
+    <path d="M630 1931V1895q0 -9 8 -9h246q8 0 8 9v36Z" class="class-head enumeration"/>
+    <path d="M630 1931h262" class="divider"/>
+    <text x="643" y="1915" class="class-name">Side</text>
+    <text x="880" y="1915" class="stereotype" text-anchor="end">« enum »</text>
+    <text x="643" y="1956" class="member">BUY</text>
+    <text x="643" y="1980" class="member">SELL</text>
+  </g>
+  <g aria-label="OrderType">
+    <rect x="922" y="1886" width="262" height="81" class="class-body" rx="8"/>
+    <path d="M922 1931V1895q0 -9 8 -9h246q8 0 8 9v36Z" class="class-head enumeration"/>
+    <path d="M922 1931h262" class="divider"/>
+    <text x="935" y="1915" class="class-name">OrderType</text>
+    <text x="1172" y="1915" class="stereotype" text-anchor="end">« enum »</text>
+    <text x="935" y="1956" class="member">LIMIT</text>
+  </g>
+  <g aria-label="SessionStatus">
+    <rect x="1214" y="1886" width="262" height="129" class="class-body" rx="8"/>
+    <path d="M1214 1931V1895q0 -9 8 -9h246q8 0 8 9v36Z" class="class-head enumeration"/>
+    <path d="M1214 1931h262" class="divider"/>
+    <text x="1227" y="1915" class="class-name">SessionStatus</text>
+    <text x="1464" y="1915" class="stereotype" text-anchor="end">« enum »</text>
+    <text x="1227" y="1956" class="member">PREOPEN</text>
+    <text x="1227" y="1980" class="member">OPEN</text>
+    <text x="1227" y="2004" class="member">CLOSED</text>
+  </g>
+  <g aria-label="ReservationResource">
+    <rect x="1506" y="1886" width="262" height="105" class="class-body" rx="8"/>
+    <path d="M1506 1931V1895q0 -9 8 -9h246q8 0 8 9v36Z" class="class-head enumeration"/>
+    <path d="M1506 1931h262" class="divider"/>
+    <text x="1519" y="1915" class="class-name" style="font-size: 16px">ReservationResource</text>
+    <text x="1756" y="1915" class="stereotype" text-anchor="end">« enum »</text>
+    <text x="1519" y="1956" class="member">CASH</text>
+    <text x="1519" y="1980" class="member">SECURITIES</text>
+  </g>
+  </g>
+  <text x="46" y="2009" class="scope">ADMISSION, PUBLICATION AND CLOSING SERVICES</text>
+  <g aria-label="OrderAdmission">
+    <rect x="46" y="2031" width="290" height="137" rx="8" class="class-body"/>
+    <rect x="46" y="2031" width="290" height="43" rx="8" class="class-head service"/>
+    <text x="59" y="2059" class="class-name">OrderAdmission</text>
+    <text x="59" y="2099" class="member" style="font-size: 12px">+ admit(command: OrderCommand)</text>
+    <text x="73" y="2114" class="member" style="font-size: 12px">: OrderResult</text>
+    <text x="59" y="2138" class="member" style="font-size: 12px">Reserve and journal in one transaction</text>
+    <text x="59" y="2157" class="member" style="font-size: 12px">Same account and requestId: reuse result</text>
+  </g>
+  <g aria-label="OrderCommandJournal">
+    <rect x="404" y="2031" width="290" height="137" rx="8" class="class-body"/>
+    <rect x="404" y="2031" width="290" height="43" rx="8" class="class-head service"/>
+    <text x="417" y="2059" class="class-name">OrderCommandJournal</text>
+    <text x="417" y="2099" class="member" style="font-size: 12px">+ append(command): Integer</text>
+    <text x="417" y="2122" class="member" style="font-size: 12px">+ replay(): List&lt;OrderCommand&gt;</text>
+    <text x="417" y="2142" class="member" style="font-size: 12px">Store requestId and admission result</text>
+    <text x="417" y="2158" class="member" style="font-size: 12px">for accepted submissions</text>
+  </g>
+  <g aria-label="MarketScheduler">
+    <rect x="762" y="2031" width="290" height="137" rx="8" class="class-body"/>
+    <rect x="762" y="2031" width="290" height="43" rx="8" class="class-head service"/>
+    <text x="775" y="2059" class="class-name">MarketScheduler</text>
+    <text x="775" y="2099" class="member" style="font-size: 12px">+ triggerOpen(): void</text>
+    <text x="775" y="2122" class="member" style="font-size: 12px">+ triggerClose(): void</text>
+    <text x="775" y="2146" class="member" style="font-size: 12px">08:55 preopen, 09:00 matching</text>
+  </g>
+  <g aria-label="ClosingOrchestrator">
+    <rect x="1120" y="2031" width="290" height="137" rx="8" class="class-body"/>
+    <rect x="1120" y="2031" width="290" height="43" rx="8" class="class-head service"/>
+    <text x="1133" y="2059" class="class-name">ClosingOrchestrator</text>
+    <text x="1133" y="2099" class="member" style="font-size: 12px">+ closeSession(sessionId: String): void</text>
+    <text x="1133" y="2122" class="member" style="font-size: 12px">− drainAdmittedOrders(): void</text>
+    <text x="1133" y="2145" class="member" style="font-size: 12px">− snapshotOpenOrdersAndReserves(): void</text>
+  </g>
+  <g aria-label="FixingCalculator">
+    <rect x="1478" y="2031" width="290" height="137" rx="8" class="class-body"/>
+    <rect x="1478" y="2031" width="290" height="43" rx="8" class="class-head service"/>
+    <text x="1491" y="2059" class="class-name">FixingCalculator</text>
+    <text x="1491" y="2099" class="member" style="font-size: 12px">+ calculate(symbol: String): Decimal</text>
+    <text x="1491" y="2122" class="member" style="font-size: 12px">Second-half VWAP from 13:15</text>
+    <text x="1491" y="2142" class="member" style="font-size: 12px">Fallback: usable midpoint, then prior close</text>
+    <text x="1491" y="2159" class="member" style="font-size: 12px">Use the initial price on day one as last resort</text>
+  </g>
+  <g aria-label="Netting">
+    <rect x="46" y="2198" width="290" height="137" rx="8" class="class-body"/>
+    <rect x="46" y="2198" width="290" height="43" rx="8" class="class-head service"/>
+    <text x="59" y="2226" class="class-name">Netting</text>
+    <text x="59" y="2266" class="member" style="font-size: 12px">+ calculate(sessionId: String): Settlement</text>
+    <text x="59" y="2289" class="member" style="font-size: 12px">Cash by account · securities by symbol</text>
+  </g>
+  <g aria-label="SettlementChecks">
+    <rect x="404" y="2198" width="290" height="137" rx="8" class="class-body"/>
+    <rect x="404" y="2198" width="290" height="43" rx="8" class="class-head service"/>
+    <text x="417" y="2226" class="class-name">SettlementChecks</text>
+    <text x="417" y="2266" class="member" style="font-size: 12px">+ verify(settlement: Settlement): Boolean</text>
+    <text x="417" y="2289" class="member" style="font-size: 12px">Reconciliation and conservation</text>
+  </g>
+  <g aria-label="AccountRegistry">
+    <rect x="762" y="2198" width="290" height="137" rx="8" class="class-body"/>
+    <rect x="762" y="2198" width="290" height="43" rx="8" class="class-head service"/>
+    <text x="775" y="2226" class="class-name">AccountRegistry</text>
+    <text x="775" y="2266" class="member" style="font-size: 12px">+ loadOpeningBalances()</text>
+    <text x="775" y="2282" class="member" style="font-size: 12px">: List&lt;TradingAccount&gt;</text>
+    <text x="775" y="2303" class="member" style="font-size: 12px">+ applySettlementAtomically(settlement): void</text>
+    <text x="775" y="2323" class="member" style="font-size: 12px">Commit balances, reserves, orders and fixings</text>
+  </g>
+  <g aria-label="ExecutionNotifications">
+    <rect x="1120" y="2198" width="290" height="137" rx="8" class="class-body"/>
+    <rect x="1120" y="2198" width="290" height="43" rx="8" class="class-head service"/>
+    <text x="1133" y="2226" class="class-name">ExecutionNotifications</text>
+    <text x="1133" y="2266" class="member" style="font-size: 12px">+ notifyOrderOwner(event: OrderEvent): void</text>
+    <text x="1133" y="2289" class="member" style="font-size: 12px">Each execution notifies both order owners</text>
+  </g>
+  <g aria-label="MarketSurveillance">
+    <rect x="1478" y="2198" width="290" height="137" rx="8" class="class-body"/>
+    <rect x="1478" y="2198" width="290" height="43" rx="8" class="class-head service"/>
+    <text x="1491" y="2226" class="class-name">MarketSurveillance</text>
+    <text x="1491" y="2266" class="member" style="font-size: 12px">+ observeOrderEvent(event): void</text>
+    <text x="1491" y="2289" class="member" style="font-size: 12px">+ observeExecution(trade: Trade): void</text>
+    <text x="1491" y="2312" class="member" style="font-size: 12px">Flags activity for review</text>
+  </g>
+  <g aria-label="Service dependencies">
+    <path d="M336 2100H404" class="dependency" marker-end="url(#dependency-arrow)"/>
+    <path d="M1052 2100H1120" class="dependency" marker-end="url(#dependency-arrow)"/>
+    <text x="1086" y="2089" class="relation-label" text-anchor="middle" style="font-size: 12px">close</text>
+    <path d="M1410 2100H1478" class="dependency" marker-end="url(#dependency-arrow)"/>
+    <path d="M1265 2168V2183H191" class="dependency"/>
+    <path d="M191 2183V2198" class="dependency" marker-end="url(#dependency-arrow)"/>
+    <path d="M549 2183V2198" class="dependency" marker-end="url(#dependency-arrow)"/>
+    <path d="M907 2183V2198" class="dependency" marker-end="url(#dependency-arrow)"/>
+  </g>
+  <g aria-label="Order events feed execution notifications and market surveillance">
+    <path d="M1444 2361V2348H1265V2335" class="dependency" marker-end="url(#dependency-arrow)"/>
+    <path d="M1444 2348H1623V2335" class="dependency" marker-end="url(#dependency-arrow)"/>
+    <text x="1444" y="2385" class="relation-label" text-anchor="middle">Published order and execution events</text>
+  </g>
+  <text x="46" y="2386" class="member">Close admissions → drain books → wait for history → fixing → snapshot open orders → wait for accounts → netting → checks → settle → publish close → stop</text>
+  <text x="46" y="2360" class="member">Trading API → OrderAdmission atomically reserves and journals → OrderBookEngine → execution events</text>
+</svg>

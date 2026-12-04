@@ -1,0 +1,14 @@
+.DS_Store
+**/bin/
+**/obj/
+.vs/
+*.user
+.env
+.env.*
+!.env.example
+output/
+tmp/
+Sujet/
+/*.pdf
+Conception/Journal-de-bord.md
+Conception/Plan-corrections-V1.md
