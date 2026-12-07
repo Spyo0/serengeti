@@ -10,13 +10,15 @@ public class OrderBookEngine
     }
     public void Process(OrderCommand command){
         switch (command.Action){
-            case OrderCommandAction.Cancel:
+            
+            case "Cancel":
+                
             break;
 
-            case OrderCommandAction.Submit:
+            case "Submit":
             break;
 
-            case OrderCommandAction.Replace:
+            case "Replace":
             break;
         }
 
