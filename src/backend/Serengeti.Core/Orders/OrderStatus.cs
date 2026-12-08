@@ -1,6 +1,6 @@
 namespace Serengeti.Core.Orders
 {
-    public enum OrderStatuts
+    public enum OrderStatus
     {
         OPEN,
         PARTIALLY_FILLED,
