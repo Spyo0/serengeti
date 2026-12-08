@@ -2,16 +2,16 @@
 {
     public class OrderCommand
     {
-        public int Sequence { get; };
-        public string AccountId  { get; };
-        public string GroupId  { get; };
-        public string Symbol  { get; };
-        public string OrderId  { get; };
-        public string ReservationId  { get; };
-        public Action Action  { get; };
-        public OrderRequest Request  { get; };
-        public OrderAmendment Amendment  { get; };
-        public DateTime AcceptedAt { get; };
+        public int Sequence { get; }
+        public string AccountId  { get; }
+        public string GroupId  { get; }
+        public string Symbol  { get; }
+        public string OrderId  { get; }
+        public string ReservationId  { get; }
+        public Action Action  { get; }
+        public OrderRequest Request  { get; }
+        public OrderAmendment Amendment  { get; }
+        public DateTime AcceptedAt { get; }
 
         public OrderCommand(int Sequence, string AccountId, string GroupId, string Symbol, string OrderId, string ReservationId, Action Action, OrderResquest Request, OrderAmendment Amendment, DateTime AcceptedAt){
 
@@ -55,7 +55,7 @@
             {
                 throw new ArgumentException("AcceptedAt is mandatory", nameof(AcceptedAt));
             }
-            this.Sequence = Sequence
+            this.Sequence = Sequence;
             this.AccountId = AccountId;
             this.GroupId = GroupId;
             this.Symbol = Symbol;
