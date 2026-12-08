@@ -1,4 +1,5 @@
-
+using Serengeti.Core.Orders;
+using Serengeti.Core.OrderBook;
 public class OrderBookEngine
 {
     private readonly Dictionary<string, OrderBook> books = new(); // indexer par symbol
@@ -11,14 +12,14 @@ public class OrderBookEngine
     public void Process(OrderCommand command){
         switch (command.Action){
             
-            case "Cancel":
+            case OrderCommandAction.Cancel:
                 
             break;
 
-            case "Submit":
+            case OrderCommandAction.Submit:
             break;
 
-            case "Replace":
+            case OrderCommandAction.Replace:
             break;
         }
 
