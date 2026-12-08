@@ -2,7 +2,9 @@
 {
     public enum Action
     {
-        TYPE
+        Submit,
+        Cancel,
+        Replace
     }
 }
 
