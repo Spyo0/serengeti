@@ -1,7 +1,7 @@
 namespace Serengeti.Core.Orders{
     public class OrderAmendment{
-        int NewTotalQuantity;
-        decimal LimitPrice;
+        public int NewTotalQuantity;
+        public decimal LimitPrice;
 
         public OrderAmendment(
             int newTotalQuantity,
@@ -9,6 +9,7 @@ namespace Serengeti.Core.Orders{
         ){
             if(newTotalQuantity <= 0)
                 throw new ArgumentOutOfRangeException(nameof(newTotalQuantity),"NewTotalQuantity must be superior to 0.");
+            NewTotalQuantity = newTotalQuantity;
             LimitPrice = limitPrice;
         }
     }
