@@ -10,7 +10,7 @@ namespace Serengeti.Core.Orders
         public int Quantity { get; }
         public int FilledQuantity{ get; private set; }
         public decimal LimitPrice { get; }
-        public OrderStatuts Statut{ get; private set; }
+        public OrderStatus Statut{ get; private set; }
         public DateTime CreatedAt { get; }
         public int RemainingQuantity => Quantity - FilledQuantity;
 
@@ -47,7 +47,7 @@ namespace Serengeti.Core.Orders
         Quantity = quantity;
         FilledQuantity = 0;
         LimitPrice = limitPrice;
-        Statut = OrderStatuts.OPEN;
+        Statut = OrderStatus.OPEN;
         CreatedAt = DateTime.UtcNow;
         }
     }
