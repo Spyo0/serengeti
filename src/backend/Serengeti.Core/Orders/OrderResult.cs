@@ -11,11 +11,28 @@ public class OrderResult
 
     public OrderResult(OrderOutcome outcome, string orderId,  string orderStatus, int filledQuantity, int remainingQuantity, string rejectionReason )
     {
-        Outcome = outcome ?? throw new ArgumentException("Outcome is mandatory.", nameof(outcome));
-        OrderId = orderId ?? throw new ArgumentException("Order Id is mandatory", nameof(OrderId));
-        OrderStatus = orderStatus ?? throw new ArgumentException("Order Status is mandatory", nameof(orderStatus));
-        FilledQuantity = filledQuantity ?? throw new ArgumentException("Filled Quantity is mandatory", nameof(filledQuantity));
-        RemaineQuantity = relineQuantity ?? throw new ArgumentException("Remaining Quantity is mandatory", nameof(remainingQuantity));
-        RejectionReason = rejectionReason ?? throw new ArgumentException("Rejection Reason is mandatory", nameof(rejectionReason));
+        if(outcome is null)
+			throw new ArgumentException("Outcome is mandatory.", nameof(outcome));
+		Outcome = outcome;
+		
+		if(string.IsNullOrWhiteSpace(orderId))
+			throw new ArgumentException("Order Id is mandatory", nameof(OrderId));
+        OrderId = orderId;
+
+		if(string.IsNullOrWhiteSpace(orderStatus))
+			throw new ArgumentException("Order Status is mandatory", nameof(orderStatus));
+        OrderStatus = orderStatus;
+
+ 		if(filledQuantity <= 0)
+        	throw new ArgumentException("Filled Quantity is mandatory", nameof(filledQuantity));
+		FilledQuantity = filledQuantity;
+        
+		if(remainingQuantity <= 0);
+			throw new ArgumentException("Remaining Quantity is mandatory", nameof(remainingQuantity));
+		RemaineQuantity = relineQuantity
+        
+		if(string.IsNullOrWhiteSpace(rejectionReason))
+			throw new ArgumentException("Rejection Reason is mandatory", nameof(rejectionReason));	
+		RejectionReason = rejectionReason;
     }
 }

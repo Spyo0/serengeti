@@ -15,17 +15,45 @@
 
         public OrderCommand(int sequence, string accountId, string groupId, string symbol, string orderId, string reservationId, Action action, OrderResquest request, OrderAmendment amendment, DateTime acceptedAt)
 		{      
-			Sequence = sequence ?? throw new ArgumentException("Sequence is mandatory.", nameof(sequence));
-            AccountId = accountId ?? throw new ArgumentException("AccountId is mandatory.", nameof(accountId));
-            GroupId = groupId ?? throw new ArgumentException("GroupId is mandatory.", nameof(groupId));
-            Symbol = symbol ?? throw new ArgumentException("Symbol is mandatory.", nameof(symbol));
-            OrderId = orderId ?? throw new ArgumentException("OrderId is mandatory.", nameof(orderId));
-            ReservationId = reservationId ??  throw new ArgumentException("ReservationId is mandatory.", nameof(reservationId));
-            Action = action ?? throw new ArgumentException("Action is mandatory.", nameof(action));
-            Request = request ?? throw new ArgumentException("Request is mandatory.", nameof(request));
-            Amendment = amendment ?? throw new ArgumentException("Amendment is mandatory.", nameof(amendment));
-            AcceptedAt = acceptedAt ?? throw new ArgumentException("AcceptedAt is mandatory.", nameof(acceptedAt));
+            if(sequence <= 0)
+				throw new ArgumentOutOfRangeException(nameof(sequence));
+			Sequence = sequence ?? throw new ArgumentException("Sequence must be positive.", nameof(sequence));
+			
+			if(string.IsNullOrWhiteSpace(accountId))
+				throw new ArgumentException("AccountId is mandatory.", nameof(accountId));
+            AccountId = accountId;
+			
+			if(string.IsNullOrWhiteSpace(groupId))
+				throw new ArgumentException("GroupId is mandatory.", nameof(groupId));
+      		GroupId = groupId;
 
+			if(string.IsNullOrWhiteSpace(symbol))
+            	throw new ArgumentException("Symbol is mandatory.", nameof(symbol));
+			Symbol = symbol;
+            
+			if(string.IsNullOrWhiteSpace(orderId))
+				throw new ArgumentException("OrderId is mandatory.", nameof(orderId));
+			OrderId = orderId;
+            
+			if(string.IsNullOrWhiteSpace(reservationId))			
+				throw new ArgumentException("ReservationId is mandatory.", nameof(reservationId));
+			ReservationId = reservationId;
+			
+			if(action is null)
+            	throw new ArgumentException("Action is mandatory.", nameof(action));
+			Action = action;
+
+			if(request is null)
+				throw new ArgumentException("Request is mandatory.", nameof(request));
+            Request = request;
+
+            if(amendment is null)
+				throw new ArgumentException("Amendment is mandatory.", nameof(amendment));
+			Amendment = amendment;        
+
+			if(acceptedAt is null)
+				throw new ArgumentException("AcceptedAt is mandatory.", nameof(acceptedAt));
+			AcceptedAt = acceptedAt;
         }
 
     }
