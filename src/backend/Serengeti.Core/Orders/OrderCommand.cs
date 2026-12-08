@@ -13,58 +13,19 @@
         public OrderAmendment Amendment  { get; }
         public DateTime AcceptedAt { get; }
 
-        public OrderCommand(int Sequence, string AccountId, string GroupId, string Symbol, string OrderId, string ReservationId, Action Action, OrderResquest Request, OrderAmendment Amendment, DateTime AcceptedAt){
+        public OrderCommand(int sequence, string accountId, string groupId, string symbol, string orderId, string reservationId, Action action, OrderResquest request, OrderAmendment amendment, DateTime acceptedAt)
+		{      
+			Sequence = sequence ?? throw new ArgumentException("Sequence is mandatory.", nameof(sequence));
+            AccountId = accountId ?? throw new ArgumentException("AccountId is mandatory.", nameof(accountId));
+            GroupId = groupId ?? throw new ArgumentException("GroupId is mandatory.", nameof(groupId));
+            Symbol = symbol ?? throw new ArgumentException("Symbol is mandatory.", nameof(symbol));
+            OrderId = orderId ?? throw new ArgumentException("OrderId is mandatory.", nameof(orderId));
+            ReservationId = reservationId ??  throw new ArgumentException("ReservationId is mandatory.", nameof(reservationId));
+            Action = action ?? throw new ArgumentException("Action is mandatory.", nameof(action));
+            Request = request ?? throw new ArgumentException("Request is mandatory.", nameof(request));
+            Amendment = amendment ?? throw new ArgumentException("Amendment is mandatory.", nameof(amendment));
+            AcceptedAt = acceptedAt ?? throw new ArgumentException("AcceptedAt is mandatory.", nameof(acceptedAt));
 
-            if (Sequence is null)
-            {
-                throw new ArgumentException("Sequence is mandatory", nameof(Sequence));
-            }
-            if (string.isNullOrWhiteSpace(AccountId))
-            {
-                throw new ArgumentException("AccountId is mandatory", nameof(AccountId));
-            }
-            if (string.isNullOrWhiteSpace(GroupId))
-            {
-                throw new ArgumentException("GroupId is mandatory", nameof(GroupId));
-            }
-            if (string.isNullOrWhiteSpace(Symbol))
-            {
-                throw new ArgumentException("Symbol is mandatory", nameof(Symbol));
-            }
-            if (string.isNullOrWhiteSpace(OrderId))
-            {
-                throw new ArgumentException("OrderId is mandatory", nameof(OrderId));
-            }
-            if (string.isNullOrWhiteSpace(ReservationId))
-            {
-                throw new ArgumentException("ReservztionId is mandatory", nameof(ReservationId));
-            }
-            if (Action is null)
-            {
-                throw new ArgumentException("Action is mandatory", nameof(Action));
-            }
-            if (Request is null)
-            {
-                throw new ArgumentException("Request is mandatory", nameof(Request));
-            }
-            if (Amendment is null)
-            {
-                throw new ArgumentException("Amendment is mandatory", nameof(Amendment));
-            }
-            if (AcceptedAt is null)
-            {
-                throw new ArgumentException("AcceptedAt is mandatory", nameof(AcceptedAt));
-            }
-            this.Sequence = Sequence;
-            this.AccountId = AccountId;
-            this.GroupId = GroupId;
-            this.Symbol = Symbol;
-            this.OrderId = OrderId;
-            this.ReservationId = ReservationId;
-            this.Action = Action;
-            this.Request = Request;
-            this.Amendment = Amendment;
-            this.AcceptedAt = AcceptedAt;
         }
 
     }

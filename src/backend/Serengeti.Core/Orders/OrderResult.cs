@@ -9,38 +9,13 @@ public class OrderResult
     public int RemainingQuantity { get; }
     public string RejectionReason { get; }
 
-    public OrderResult(OrderOutcome Outcome, string OrderId,  string OrderStatus, int FilledQuantity, int RemainingQuantity, string RejectionReason )
+    public OrderResult(OrderOutcome outcome, string orderId,  string orderStatus, int filledQuantity, int remainingQuantity, string rejectionReason )
     {
-        if (Outcome is null)
-        {
-            throw new ArgumentException("Outcome is mandatory", nameof(Outcome));
-        }
-        if (string.isNullOrWhiteSpace(OrderId))
-        {
-            throw new ArgumentException("Order Id is mandatory", nameof(OrderId));
-        }
-        if (OrderStatus is null)
-        {
-            throw new ArgumentException("Order Status is mandatory", nameof(OrderStatus));
-        }
-        if (FilledQuantity is null)
-        {
-            throw new ArgumentException("Filled Quantity is mandatory", nameof(FilledQuantity));
-        }
-        if (RemainingQuantity is null)
-        {
-            throw new ArgumentException("Remaining Quantity is mandatory", nameof(RemainingQuantity));
-        }
-        if (string.isNullOrWhiteSpace(RejectionReason))
-        {
-            throw new ArgumentException("Rejection Reason is mandatory", nameof(RejectionReason));
-        }
-        
-        this.Outcome = Outcome;
-        this.OrderId = OrderId;
-        this.OrderStatus = OrderStatus;
-        this.FilledQuantity = FilledQuantity;
-        this.RemaineQuantity = relineQuantity;
-        this.RejectionReason = RejectionReason;
+        Outcome = outcome ?? throw new ArgumentException("Outcome is mandatory.", nameof(outcome));
+        OrderId = orderId ?? throw new ArgumentException("Order Id is mandatory", nameof(OrderId));
+        OrderStatus = orderStatus ?? throw new ArgumentException("Order Status is mandatory", nameof(orderStatus));
+        FilledQuantity = filledQuantity ?? throw new ArgumentException("Filled Quantity is mandatory", nameof(filledQuantity));
+        RemaineQuantity = relineQuantity ?? throw new ArgumentException("Remaining Quantity is mandatory", nameof(remainingQuantity));
+        RejectionReason = rejectionReason ?? throw new ArgumentException("Rejection Reason is mandatory", nameof(rejectionReason));
     }
 }
