@@ -2,7 +2,7 @@ using Serengeti.Core.Orders;
 using Serengeti.Core.OrderBook;
 public class OrderBookEngine
 {
-    private readonly Dictionary<string, OrderBook> books = new(); // indexer par symbol
+    private readonly Dictionary<string, OrderBook> books = []; // indexer par symbol
 
     // retrouver orderBook correspondant au symbol
     private OrderBook GetBook(string symbol)

@@ -1,11 +1,11 @@
 namespace Serengeti.Core.Orders{
     public class OrderRequest{
-        string Symbol { get; }
-        Side Side { get; }
-        OrderType Type { get; }
-        int Quantity { get; }
-        decimal LimitPrice { get; }
-        string RequestId { get; }
+        public string Symbol { get; }
+        public Side Side { get; }
+        public OrderType Type { get; }
+        public int Quantity { get; }
+        public decimal LimitPrice { get; }
+        public string RequestId { get; }
 
         public OrderRequest(
             string symbol,
